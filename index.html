@@ -1,1 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPUS - Student Portal System</title>
+    
+    <!-- CSS Modules (Load in order) -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/forms.css">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader">
+            <div class="spinner"></div>
+            <h2 class="logo-text">OPUS</h2>
+            <p>Loading Portal...</p>
+        </div>
+    </div>
 
+    <!-- Main Container -->
+    <div id="app" class="app-container hidden">
+        
+        <!-- Landing Page -->
+        <div id="landing-page" class="page">
+            <header class="hero-section">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="opus-logo">OPUS</span>
+                        <span class="hero-subtitle-text">Student Portal</span>
+                    </h1>
+                    <p class="hero-subtitle">Your Gateway to Academic Excellence</p>
+                    
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="showLoginModal()">
+                            <i class="fas fa-sign-in-alt"></i> Student Login
+                        </button>
+                        <button class="btn btn-secondary" onclick="showNewApplicationModal()">
+                            <i class="fas fa-user-plus"></i> Apply Now
+                        </button>
+                        <button class="btn btn-outline" onclick="showStatusCheckModal()">
+                            <i class="fas fa-search"></i> Check Application Status
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Features Section -->
+            <section class="features-section">
+                <div class="container">
+                    <h2 class="section-title">Portal Features</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-book"></i></div>
+                            <h3>Course Management</h3>
+                            <p>Register for courses and track your academic progress</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                            <h3>Results & Assessments</h3>
+                            <p>View your grades and continuous assessment scores</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-building"></i></div>
+                            <h3>Accommodation</h3>
+                            <p>Apply for on-campus housing facilities</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-credit-card"></i></div>
+                            <h3>Fee Payment</h3>
+                            <p>Manage tuition and other fee payments</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-file-alt"></i></div>
+                            <h3>Applications</h3>
+                            <p>Submit program changes and other requests</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-folder-open"></i></div>
+                            <h3>Documents</h3>
+                            <p>Access course materials and certificates</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Portal Pages (Hidden by default, shown when logged in) -->
+        <div id="portal-page" class="page hidden">
+            <!-- Header -->
+            <header class="portal-header">
+                <div class="header-content">
+                    <div class="logo-section">
+                        <h1 class="portal-logo">OPUS</h1>
+                        <span id="portal-type">Student Portal</span>
+                    </div>
+                    <div class="user-section">
+                        <span id="user-name" class="user-name"></span>
+                        <span id="user-id" class="user-id"></span>
+                        <button class="btn-logout" onclick="handleLogout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="portal-body">
+                <!-- Sidebar Navigation -->
+                <aside id="sidebar" class="portal-sidebar">
+                    <!-- Navigation items will be inserted here by JavaScript -->
+                </aside>
+
+                <!-- Main Content Area -->
+                <main id="main-content" class="portal-main">
+                    <!-- Content will be loaded here dynamically -->
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Container (for all modals) -->
+    <div id="modal-container"></div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- JavaScript Modules (Load in order - IMPORTANT!) -->
+    
+    <!-- 1. Configuration & Utilities (Load First) -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    
+    <!-- 2. Core Modules -->
+    <script src="js/auth.js"></script>
+    
+    <!-- 3. Portal Modules -->
+    <script src="js/student.js"></script>
+    <script src="js/lecturer.js"></script>
+    <script src="js/registrar.js"></script>
+    <script src="js/dean.js"></script>
+    
+    <!-- 4. Feature Modules -->
+    <script src="js/applications.js"></script>
+    <script src="js/courses.js"></script>
+    <script src="js/results.js"></script>
+    <script src="js/accommodation.js"></script>
+    <script src="js/payments.js"></script>
+    <script src="js/documents.js"></script>
+    
+    <!-- 5. Main Application (Load LAST - calls all modules) -->
+    <script src="js/main.js"></script>
+    
+    <!-- Initialize App -->
+    <script>
+        // Initialize the application when page loads
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 OPUS Portal Initializing...');
+            
+            // Check if all modules are loaded
+            const requiredModules = [
+                'CONFIG', 'Utils', 'Auth', 
+                'StudentPortal', 'LecturerPortal', 'RegistrarPortal', 'DeanPortal',
+                'Applications', 'Courses', 'Results', 'Accommodation', 'Payments', 'Documents',
+                'App'
+            ];
+            
+            let allLoaded = true;
+            requiredModules.forEach(module => {
+                if (typeof window[module] === 'undefined') {
+                    console.error(`❌ Module ${module} not loaded!`);
+                    allLoaded = false;
+                }
+            });
+            
+            if (allLoaded) {
+                console.log('✅ All modules loaded successfully!');
+                // Initialize the main app
+                App.init();
+            } else {
+                console.error('❌ Some modules failed to load. Check console for details.');
+                alert('Error loading application. Please refresh the page.');
+            }
+        });
+    </script>
+</body>
+  </html>
+      
